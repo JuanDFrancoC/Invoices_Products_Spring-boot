@@ -16,14 +16,12 @@ public class Customers {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "Name Customer")
+    @Column(name = "name_customer")
     private String name;
 
-    @Column(name = "Email Customer")
+    @Column(name = "email_customer")
     private String email;
 
-    @Column(name = "Phone")
+    @Column(name = "phone")
     private String phone;
-
-
 }

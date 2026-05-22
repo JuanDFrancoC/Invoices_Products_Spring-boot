@@ -11,7 +11,7 @@ public interface CustomerService {
 
     Optional<Customers> getCustomerById(Long idCustomer);
 
-    Customers saveCustomer(Customers Objetocustomers);
+    Customers saveCustomer(Customers objetoCustomers);
 
     void deleteCustomer(Long idCustomer);
 }

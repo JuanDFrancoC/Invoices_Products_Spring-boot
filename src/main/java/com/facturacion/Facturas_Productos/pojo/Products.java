@@ -14,14 +14,19 @@ public class Products {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "Id_Product")
     private Long idProducts;
 
-    private String name;
+    @Column(name = "Name_Product")
+    private String nameProduct;
 
+    @Column(name = "Price_Product")
     private float price;
 
+    @Column(name = "Stock_Product")
     private Long stock;
 
+    @Column(name = "Acirve_Product")
     private boolean active;
 
 }

@@ -11,4 +11,6 @@ public class Invoices_constant {
     public static final String ERROR_DELETE = "No se logro Eliminar el Customer";
 
     public static final String NO_FOUND_CUSTOMER = "Ese cliente no existe!!";
+
+    public static final String NO_FOUND_PRODUCT = "Ese Producto no existe!!";
 }

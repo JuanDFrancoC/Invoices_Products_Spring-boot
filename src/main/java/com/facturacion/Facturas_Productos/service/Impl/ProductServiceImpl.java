@@ -1,7 +1,8 @@
-package com.facturacion.Facturas_Productos.service;
+package com.facturacion.Facturas_Productos.service.Impl;
 
 import com.facturacion.Facturas_Productos.dao.ProductoDAO;
 import com.facturacion.Facturas_Productos.pojo.Products;
+import com.facturacion.Facturas_Productos.service.ProductService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.Optional;
 
 
 @Service
-public class ProductServiceImpl implements ProductService{
+public class ProductServiceImpl implements ProductService {
 
     private final ProductoDAO productoDAO;
 
@@ -36,7 +37,7 @@ public class ProductServiceImpl implements ProductService{
         Products productExiste = productoDAO.findById(idProduct)
                 .orElseThrow(()-> new RuntimeException("no encontrado"));
 
-        productExiste.setName(productsUpdate.getName());
+        productExiste.setNameProduct(productsUpdate.getNameProduct());
         productExiste.setPrice(productsUpdate.getPrice());
         productExiste.setStock(productsUpdate.getStock());
         productExiste.setActive(productsUpdate.isActive());

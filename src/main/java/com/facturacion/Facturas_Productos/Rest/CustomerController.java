@@ -2,6 +2,7 @@ package com.facturacion.Facturas_Productos.Rest;
 
 import com.facturacion.Facturas_Productos.pojo.Customers;
 import com.facturacion.Facturas_Productos.service.CustomerService;
+import jakarta.persistence.PostUpdate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +17,7 @@ import java.util.Map;
 public class CustomerController {
 
     @Autowired
-    private CustomerService customerService;
+    private CustomerService customerService;//Inyecsion de Dependencias, por que no tengo que instaciar
 
     @PostMapping("/save")
     public ResponseEntity<?> registrarCustomer(@RequestBody Customers objetoCustomers) {
@@ -51,28 +52,33 @@ public class CustomerController {
             customerService.deleteCustomer(idCustomer);
             return ResponseEntity.noContent().build();
         } catch (Exception e) {
-          return ResponseEntity.internalServerError().body(Invoices_constant.ERROR_DELETE);
+            return ResponseEntity.internalServerError().body(Invoices_constant.ERROR_DELETE);
         }
     }
-    /*
 
+    @PutMapping("/update/{idCustomer}")
+    public ResponseEntity<?> updateCustomer(
+            @PathVariable Long idCustomer,
+            @RequestBody Customers customersRequest
+    ) {
+        try {
+            if (!customerService.getCustomerById(idCustomer).isPresent()) {
+                return  ResponseEntity
+                        .status(HttpStatus.NOT_FOUND)
+                        .body(Invoices_constant.NO_FOUND_CUSTOMER);
+            }
 
-        @GetMapping("/{idCustomer}")
-        public ResponseEntity<Customers> getCustomerById(@PathVariable Long idCustomer) {
-            return customerService.getCustomerById(idCustomer)
-                    .map(ResponseEntity::ok)
-                    .orElse(ResponseEntity.notFound().build());
+            Customers cutomer_Update_Ok = customerService.updateCustomer(idCustomer, customersRequest);
+            return ResponseEntity.ok(cutomer_Update_Ok);
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Invoices_constant.SOMETHING_WENT_WRONG);
         }
 
-        @PostMapping("/save")
-        public ResponseEntity<Customers> registrarCustomer(@RequestBody Customers customers) {
-            Customers customerSaved = customerService.saveCustomer(customers);
-            return ResponseEntity.status(HttpStatus.CREATED).body(customerSaved);
-        }
 
+    }
 
-
-     */
 
 
 }

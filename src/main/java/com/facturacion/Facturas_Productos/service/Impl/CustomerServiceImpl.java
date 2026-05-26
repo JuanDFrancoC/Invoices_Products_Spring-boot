@@ -33,6 +33,29 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
+    public Customers updateCustomer(Long idCustomer, Customers customerUpdate) {
+
+        // Busca el cliente en la BD por su ID
+        Customers customerExist = customerDAO.findById(idCustomer)
+                // Si no existe, lanza un error
+                .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+        // Actualiza el nombre del cliente existente
+        customerExist.setName(customerUpdate.getName());
+
+        // Actualiza el email del cliente existente
+        customerExist.setEmail(customerUpdate.getEmail());
+
+        // Actualiza el teléfono del cliente existente
+        customerExist.setPhone(customerUpdate.getPhone());
+
+        // Guarda los cambios en la BD
+        return customerDAO.save(customerExist);
+    }
+
+
+
+    @Override
     public void  deleteCustomer(Long idCustomerDelete){
         customerDAO.deleteById(idCustomerDelete);
     }

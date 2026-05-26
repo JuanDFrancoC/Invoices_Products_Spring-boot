@@ -13,5 +13,7 @@ public interface CustomerService {
 
     Customers saveCustomer(Customers objetoCustomers);
 
+    Customers updateCustomer(Long idCustomer, Customers customerUpdate);
+
     void deleteCustomer(Long idCustomer);
 }

@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,7 +23,7 @@ public class Products {
     private String nameProduct;
 
     @Column(name = "Price_Product")
-    private float price;
+    private BigDecimal price;
 
     @Column(name = "Stock_Product")
     private Long stock;

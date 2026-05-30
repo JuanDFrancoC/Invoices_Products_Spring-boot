@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Getter // Genera automáticamente los métodos get de los atributos
 @Setter // Genera automáticamente los métodos set de los atributos
-public class Invoices {
+public class Invoice {
 
 
     @Id

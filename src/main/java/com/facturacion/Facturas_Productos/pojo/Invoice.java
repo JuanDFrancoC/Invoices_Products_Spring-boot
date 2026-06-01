@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "Invocies")
+@Table(name = "Invoices")
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter // Genera automáticamente los métodos get de los atributos

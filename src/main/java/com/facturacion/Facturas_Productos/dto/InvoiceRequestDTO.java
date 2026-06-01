@@ -26,7 +26,9 @@ public class InvoiceRequestDTO {
 
 Los DTO sirven para simplificar y controlar los datos que recibe o devuelve una API.
 
-Por ejemplo, al crear una factura, el frontend o Postman solo envía el ID del cliente, los IDs de los productos y las cantidades. Luego, el backend usa esos datos para buscar la información real en la base de datos, validar el stock, obtener los precios, calcular el total y guardar la factura.
+Por ejemplo, al crear una factura, el frontend o Postman solo envía el ID del cliente, los IDs de los productos y las cantidades.
+ Luego, el backend usa esos datos para buscar la información real en la base de datos, validar el stock, obtener los precios,
+  calcular el total y guardar la factura.
 
 Entidad = representa cómo se guardan los datos en la base de datos.
 DTO = representa los datos mínimos que entran o salen de la API.

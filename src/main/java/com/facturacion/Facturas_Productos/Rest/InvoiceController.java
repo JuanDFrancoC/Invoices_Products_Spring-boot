@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/invoice")
 public class InvoiceController {
@@ -28,5 +30,25 @@ public class InvoiceController {
         }catch (Exception e){
             return  ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Invoices_constant.SOMETHING_WENT_WRONG);
         }
+    }
+
+
+    @GetMapping("/all")
+    public ResponseEntity<List<Invoice>> obtenerTodasLasFacturas() {
+
+        // Solicita al servicio todas las facturas guardadas
+        List<Invoice> facturasEncontradas = invoiceService.obtenerTodasLasFacturas();
+
+        return ResponseEntity.ok(facturasEncontradas);
+    }
+
+
+    @PatchMapping("/cancel/{idFactura}")
+    public ResponseEntity<Invoice> cancelarFactura(@PathVariable Long idFactura) {
+
+        // Solicita al servicio cancelar la factura y devolver el stock
+        Invoice facturaCancelada = invoiceService.cancelarFactura(idFactura);
+
+        return ResponseEntity.ok(facturaCancelada);
     }
 }

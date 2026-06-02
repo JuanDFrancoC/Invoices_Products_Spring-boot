@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class InvoiceServiceImpl implements InvoiceService {
@@ -105,5 +106,50 @@ public class InvoiceServiceImpl implements InvoiceService {
         facturaGuardada.setTotal(totalFactura);
 
         return invoiceDAO.save(facturaGuardada);
+    }
+
+    @Override
+    public List<Invoice> obtenerTodasLasFacturas() {
+
+        return invoiceDAO.findAll(); // Busca y devuelve todas las facturas guardadas en la base de datos
+    }
+
+
+    @Override
+    @Transactional
+    public Invoice cancelarFactura(Long idFactura) {
+
+        // 1. Busca la factura que se quiere cancelar
+        Invoice facturaEncontrada = invoiceDAO
+                .findById(idFactura)
+                .orElseThrow(() -> new RuntimeException("La factura no existe"));
+
+        // 2. Evita cancelar dos veces la misma factura
+        // porque el stock se devolvería más de una vez
+        if ("CANCELLED".equals(facturaEncontrada.getStatus())) {
+            throw new RuntimeException("La factura ya se encuentra cancelada");
+        }
+
+        // 3. Busca todos los productos comprados en esa factura
+        List<InvoiceDetail> detallesFactura =
+                invoiceDetailDAO.findByInvoice(facturaEncontrada);
+
+        // 4. Recorre los detalles y devuelve cada cantidad al inventario
+        for (InvoiceDetail detalleFactura : detallesFactura) {
+
+            Products productoEncontrado = detalleFactura.getProduct();
+
+            Integer stockActualizado =
+                    Math.toIntExact(productoEncontrado.getStock() + detalleFactura.getQuantity());
+
+            productoEncontrado.setStock(Long.valueOf(stockActualizado));
+
+            productDAO.save(productoEncontrado);
+        }
+
+        // 5. La factura no se elimina: cambia su estado
+        facturaEncontrada.setStatus("CANCELLED");
+
+        return invoiceDAO.save(facturaEncontrada);
     }
 }
